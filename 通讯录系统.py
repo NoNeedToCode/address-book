@@ -8,11 +8,15 @@ def frame():
 6、清空联系人
 0、退出通讯录
 >>>""")
-name=[]
-gender=[]
-old=[]
-phone_number=[]
-home_address=[]
+
+contacts = []
+class contact:
+    def __init__(self,name,gender,old,phone_number,home_address):
+        self.name=name
+        self.gender=gender
+        self.old=old
+        self.phone_number=phone_number
+        self.home_address=home_address
 
 # 性别
 def Genderx():
@@ -55,24 +59,23 @@ def start(a=0):
 # 添加联系人
 def add_contact():
     Name=input("姓名：")
-    name.append(Name)
     Gender=Genderx()
-    gender.append(Gender)
     Old=Oldx()
-    old.append(Old)
     Phone_number=input("电话号码：")
-    phone_number.append(Phone_number)
     Home_address=input("家庭住址：")
-    home_address.append(Home_address)
-    print(name)
+    contacts.append(contact(Name,Gender,Old,Phone_number,Home_address))
 
 # 删除联系人
 def remove_contact(index):
-    name.pop(index)
-    gender.pop(index)
-    old.pop(index)
-    phone_number.pop(index)
-    home_address.pop(index)
+    contacts.pop(index)
+
+# 显示联系人
+def show_contact(index):
+    print("姓名：",contacts[index].name,
+    "\t性别：",contacts[index].gender,
+    "\t年龄：",contacts[index].old,
+    "\t电话号码：",contacts[index].phone_number,
+    "\t家庭住址：",contacts[index].home_address)
 
 # 总循环
 def all():
@@ -86,25 +89,24 @@ def all():
     if b=="1":
         add_contact()
         print("添加完成")
-        print(name)
         all()
 
     # 显示联系人
     if b=="2":
-        if int(len(name))==0:
+        if int(len(contacts))==0:
             print("暂无")
             all()
         else:
-            for i in range(0,len(name)):
-                print("姓名：",name[i],"\t性别：",gender[i],"\t年龄：",old[i],"\t电话号码：",phone_number[i],"\t家庭住址：",home_address[i])
+            for i in range(0,len(contacts)):
+                show_contact(i)
             all()
-    
+
     # 删除联系人
     if b=="3":
         Delete=input("请输入姓名：")
         c=0
-        for i in range(len(name)-1,-1,-1):
-            if name[i]==Delete:
+        for i in range(len(contacts)-1,-1,-1):
+            if contacts[i].name==Delete:
                 remove_contact(i)
                 c+=1
         if c!=0:
@@ -118,13 +120,13 @@ def all():
     if b=="4":
         Search=input("请输入姓名：")
         c=0
-        for i in range(len(name)-1,-1,-1):
-            if name[i]==Search:
-                print("姓名：",name[i],"\t性别：",gender[i],"\t年龄：",old[i],"\t电话号码：",phone_number[i],"\t家庭住址：",home_address[i])
+        for i in range(len(contacts)-1,-1,-1):
+            if contacts[i].name==Search:
+                show_contact(i)
                 c+=1
         if c!=0:
             all()
-        else:
+        else:  
             print("查无此人。")
             all()
     
@@ -133,8 +135,8 @@ def all():
         Delete=input("请输入姓名：")
         c=0
         index=0
-        for i in range(len(name)-1,-1,-1):
-            if name[i]==Delete:
+        for i in range(len(contacts)-1,-1,-1):
+            if contacts[i].name==Delete:
                 c+=1
                 index=i
         if c==0:
@@ -151,11 +153,7 @@ def all():
 
     # 清空联系人
     if b=="6":
-        name.clear()
-        gender.clear()
-        old.clear()
-        phone_number.clear()
-        home_address.clear()
+        contacts.clear()
         print("已全部删除。")
         all()
 all()
