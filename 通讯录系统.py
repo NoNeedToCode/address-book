@@ -57,13 +57,14 @@ def start(a=0):
         return b
 
 # 添加联系人
-def add_contact():
-    Name=input("姓名：")
+def add_contact(Name):
+    phone_number = []
     Gender=Genderx()
     Old=Oldx()
     Phone_number=input("电话号码：")
+    phone_number.append(Phone_number)
     Home_address=input("家庭住址：")
-    contacts.append(contact(Name,Gender,Old,Phone_number,Home_address))
+    contacts.append(contact(Name,Gender,Old,phone_number,Home_address))
 
 # 删除联系人
 def remove_contact(index):
@@ -74,8 +75,42 @@ def show_contact(index):
     print("姓名：",contacts[index].name,
     "\t性别：",contacts[index].gender,
     "\t年龄：",contacts[index].old,
-    "\t电话号码：",contacts[index].phone_number,
-    "\t家庭住址：",contacts[index].home_address)
+    "\t电话号码：",",".join(contacts[index].phone_number),
+    "\t家庭住址：",contacts[index].home_address,)
+
+def name_judge():
+    Name=input("姓名：")
+    num=0
+    index=[]
+    for i in range(len(contacts)):
+        if Name == contacts[i].name:
+            num += 1
+            index.append(i)
+    if num == 0:
+        add_contact(Name)
+    else:
+            a=input("存在同名联系人：\n1-添加新联系人\n2-添加新号码\n")
+            if a=="1":
+                add_contact(Name)
+            elif a=="2":
+                for i in range(len(index)):
+                    print(i+1,
+                    ".姓名：",contacts[index[i]].name,
+                    "\t性别：",contacts[index[i]].gender,
+                    "\t年龄：",contacts[index[i]].old,
+                    "\t电话号码：",",".join(contacts[index[i]].phone_number),
+                    "\t家庭住址：",contacts[index[i]].home_address,)
+                while True:
+                    b = input("选择联系人")
+                    b=int(b)-1  # 未加不是数字情况判断
+                    if b in range(len(index)):
+                        Phone_number=input("电话号码：")
+                        contacts[index[b]].phone_number.append(Phone_number)
+                        break
+                    else:
+                        print("请输入正确数字")
+            else:
+                print("输入有误，请重新输入。")
 
 # 总循环
 def all():
@@ -87,7 +122,7 @@ def all():
     
     # 添加联系人
     if b=="1":
-        add_contact()
+        name_judge()
         print("添加完成")
         all()
 
@@ -144,7 +179,7 @@ def all():
             all()
         elif c==1:
             remove_contact(index)
-            add_contact()
+            add_contact(Delete)
             print("添加完成。")
             all()
         else:
